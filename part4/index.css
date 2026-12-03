@@ -1,0 +1,174 @@
+:root {
+    color-scheme: light;
+    --color-texto: #142d3b;
+    --color-secundario: #536d7c;
+    --color-primario: #176b83;
+    --color-borde: #d7e5eb;
+    --color-superficie: #ffffff;
+    --sombra: 0 18px 48px rgba(20, 45, 59, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    width: min(100% - 2rem, 920px);
+    margin: 0 auto;
+    padding: clamp(2rem, 8vw, 5.5rem) 0;
+    color: var(--color-texto);
+    background:
+        radial-gradient(ellipse at 90% 4%, rgba(181, 224, 236, 0.62), transparent 34rem),
+        #f2f7f9;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.65;
+}
+
+h1 {
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+    padding: clamp(2rem, 7vw, 4rem);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 1.5rem;
+    color: #ffffff;
+    background: linear-gradient(125deg, #123f54, #176b83 68%, #398ba0);
+    box-shadow: var(--sombra);
+    font-size: clamp(2.2rem, 7vw, 4.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+}
+
+h1::before {
+    display: block;
+    margin-bottom: 1.1rem;
+    color: #bce7ef;
+    content: "BARCELONA · CLIMA URBANO";
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+p {
+    max-width: 700px;
+    margin: 1.5rem 0 2rem;
+    padding: 1.15rem 1.4rem;
+    border: 1px solid var(--color-borde);
+    border-left: 4px solid var(--color-primario);
+    border-radius: 0.85rem;
+    color: var(--color-secundario);
+    background: var(--color-superficie);
+    box-shadow: 0 8px 24px rgba(20, 45, 59, 0.045);
+    font-size: clamp(1rem, 2.3vw, 1.12rem);
+}
+
+.buscador {
+    margin-bottom: 1rem;
+}
+
+.buscador label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+}
+
+.buscador input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 0.75rem;
+    color: var(--color-texto);
+    background: var(--color-superficie);
+    font: inherit;
+}
+
+.buscador input:focus-visible {
+    outline: 3px solid var(--color-primario);
+    outline-offset: 3px;
+}
+
+.resultado-busqueda:empty {
+    display: none;
+}
+
+.resultado-busqueda {
+    margin: 0 0 1rem;
+}
+
+ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    counter-reset: zones;
+    list-style: none;
+}
+
+li {
+    display: flex;
+    min-height: 112px;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 1rem;
+    background: var(--color-superficie);
+    box-shadow: 0 8px 24px rgba(20, 45, 59, 0.05);
+    font-size: 1.15rem;
+    font-weight: 700;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+    counter-increment: zones;
+}
+
+li[hidden] {
+    display: none;
+}
+
+li::before {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--color-primario);
+    background: #e6f4f7;
+    content: counter(zones, decimal-leading-zero);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+}
+
+li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(20, 45, 59, 0.1);
+}
+
+@media (max-width: 560px) {
+    body {
+        width: min(100% - 1.25rem, 920px);
+        padding-block: 1.25rem 2rem;
+    }
+
+    h1 {
+        border-radius: 1.1rem;
+    }
+
+    ul {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    li {
+        min-height: 88px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
