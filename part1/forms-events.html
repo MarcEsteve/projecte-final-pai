@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulari PAI · Events de JavaScript</title>
+    <link rel="stylesheet" href="forms-events.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <p class="eyebrow">PAI · Programació d'Aplicacions a Internet</p>
+        <h1>Un formulari senzill, events a la vista</h1>
+        <p class="intro">
+          Omple els camps i observa a la dreta quin event de JavaScript
+          s'executa a cada acció.
+        </p>
+      </header>
+
+      <div class="layout">
+        <section class="card" aria-labelledby="form-title">
+          <div class="card-heading">
+            <div>
+              <p class="step">Exemple pràctic</p>
+              <h2 id="form-title">Inscripció al seminari</h2>
+            </div>
+            <p class="required-note"><span aria-hidden="true">*</span> Obligatori</p>
+          </div>
+
+          <form id="paiForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="fullName">Nom i cognoms <span aria-hidden="true">*</span></label>
+                <input
+                  id="fullName"
+                  name="fullName"
+                  type="text"
+                  autocomplete="name"
+                  minlength="3"
+                  maxlength="80"
+                  placeholder="Jana Martínez"
+                  required
+                />
+                <small>Escriu per generar un event <code>input</code>.</small>
+              </div>
+
+              <div class="field">
+                <label for="email">Correu electrònic <span aria-hidden="true">*</span></label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="jana@uab.cat"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="course">Assignatura o àrea d'interès <span aria-hidden="true">*</span></label>
+              <select id="course" name="course" required>
+                <option value="">Selecciona una opció</option>
+                <option value="html-css">HTML i CSS</option>
+                <option value="javascript">JavaScript</option>
+                <option value="dom">DOM</option>
+                <option value="events">Events i formularis</option>
+              </select>
+              <small>Canviar l'opció genera un event <code>change</code>.</small>
+            </div>
+
+            <fieldset>
+              <legend>Modalitat preferida</legend>
+              <div class="option-list">
+                <label class="option">
+                  <input type="radio" name="mode" value="presencial" checked />
+                  <span>Presencial</span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="mode" value="hibrid" />
+                  <span>Híbrida</span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="mode" value="online" />
+                  <span>En línia</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Temes que vols practicar</legend>
+              <div class="option-list option-list--wrap">
+                <label class="option">
+                  <input type="checkbox" name="subjects" value="listeners" />
+                  <span>Listeners</span>
+                </label>
+                <label class="option">
+                  <input type="checkbox" name="subjects" value="validation" />
+                  <span>Validació</span>
+                </label>
+                <label class="option">
+                  <input type="checkbox" name="subjects" value="dom" />
+                  <span>Manipulació del DOM</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="notes">Què t'agradaria aprendre?</label>
+                <output id="charCount" for="notes">0 / 240</output>
+              </div>
+              <textarea
+                id="notes"
+                name="notes"
+                rows="4"
+                maxlength="240"
+                placeholder="Explica breument el teu objectiu..."
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="button button--primary" type="submit">
+                Enviar inscripció
+              </button>
+              <button class="button button--secondary" type="reset">
+                Restablir
+              </button>
+            </div>
+
+            <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <aside class="event-panel" aria-labelledby="events-title">
+          <div class="event-heading">
+            <div>
+              <p class="step">JavaScript</p>
+              <h2 id="events-title">Monitor d'events</h2>
+            </div>
+            <span class="live-indicator"><span aria-hidden="true"></span> En viu</span>
+          </div>
+
+          <div class="last-event">
+            <span>Últim event</span>
+            <strong id="lastEvent">Esperant interacció…</strong>
+          </div>
+
+          <p class="event-help">
+            Cada entrada mostra l'event, el camp afectat i el valor detectat.
+          </p>
+
+          <ol id="eventLog" class="event-log" aria-live="polite">
+            <li class="empty-state">Fes clic o escriu al formulari.</li>
+          </ol>
+
+          <button id="clearLog" class="clear-button" type="button">
+            Netejar monitor
+          </button>
+
+          <div class="events-reference">
+            <h3>Events que veuràs</h3>
+            <ul>
+              <li><code>focusin</code> · entres en un camp</li>
+              <li><code>input</code> · escrius en un camp</li>
+              <li><code>change</code> · confirmes o canvies un valor</li>
+              <li><code>submit</code> · envies el formulari</li>
+              <li><code>reset</code> · restableixes les dades</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <script src="forms-events.js"></script>
+  </body>
+</html>

@@ -1,139 +1,96 @@
-# Anàlisi d'accidents de trànsit a Barcelona
+# Projecte final de Programació d'Aplicacions a Internet
 
-Projecte acadèmic de la segona part del Projecte Final de **Programació
-d'Aplicacions a Internet (PAI)**, curs 2026-2027, del Grau en Gestió de Ciutats
-Intel·ligents i Sostenibles de la Universitat Autònoma de Barcelona.
+Repositori d'exercicis pràctics de **Programació d'Aplicacions a Internet
+(PAI)**, del Grau en Gestió de Ciutats Intel·ligents i Sostenibles de la
+Universitat Autònoma de Barcelona.
 
-L'aplicació de partida permet carregar dades obertes reals de l'Ajuntament de
-Barcelona i preparar-les en un array JavaScript. Quatre funcions estan
-intencionadament pendents perquè l'alumnat les desenvolupi.
+El repositori conté exemples d'HTML, CSS i JavaScript centrats en formularis,
+events, tractament de dades i interaccions amb el DOM. Cada pràctica és
+independent i es pot obrir directament al navegador.
 
-## Objectius d'aprenentatge
+## Contingut
 
-- Llegir i validar dades d'un fitxer CSV local.
-- Treballar amb arrays i objectes en JavaScript natiu.
-- Fer càlculs i generar contingut HTML dinàmicament.
-- Gestionar esdeveniments del DOM.
-- Aplicar criteris bàsics de maquetació web i accessibilitat.
-- Interpretar críticament dades urbanes obertes.
+### `part1/` — Formularis i events
 
-## Dades oficials
+Una pàgina de demostració per observar els events d'un formulari en temps real.
+Permet provar `focusin`, `input`, `change`, `invalid`, `submit` i `reset`,
+consultar un registre dels darrers events i veure les dades enviades a la
+consola del navegador.
 
-Les dades provenen del conjunt
-[Accidents gestionats per la Guàrdia Urbana. Causes de conductor](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/accidents_causa_conductor_gu_bcn)
-de l'Open Data BCN. Per a aquest curs cal descarregar el CSV corresponent a
-l'**any 2025**.
+- `forms-events.html`: formulari d'inscripció i monitor d'events.
+- `forms-events.css`: estils de la pàgina.
+- `forms-events.js`: gestió dels events, validació i registre d'interaccions.
 
-1. Obre la pàgina del conjunt de dades.
-2. Localitza el recurs CSV de 2025.
-3. Descarrega'l al teu ordinador.
-4. Des de la pàgina web, selecciona'l amb el botó de càrrega.
+### `part2/` — Anàlisi d'accidents de trànsit a Barcelona
 
-No cal posar el CSV al repositori ni publicar-lo a GitHub Pages. Consulta
-[dades/README.md](dades/README.md) per al detall de la descàrrega.
+Aplicació acadèmica que carrega un CSV d'Open Data BCN i prepara els registres
+per analitzar-los amb JavaScript.
 
-## Estructura
+- `index.html`: interfície de càrrega de dades i quatre exercicis.
+- `js/script.js`: lectura, validació i transformació del CSV; defineix l'array
+  global `obj` i el selector de districtes.
+- `js/estudiants.js` i `css/estudiants.css`: fitxers de treball per completar
+  les activitats.
+- `solucio-professorat/`: còpia amb les solucions dels quatre exercicis.
+- `dades/README.md`: instruccions per obtenir el conjunt de dades.
+
+Els exercicis consisteixen a calcular el nombre total d'accidents, trobar el
+dia de la setmana amb més registres, comptar accidents per districte i consultar
+el total d'un districte seleccionat.
+
+Les dades s'han de descarregar del conjunt
+[Accidents gestionats per la Guàrdia Urbana. Causes de conductor — Open Data BCN](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/accidents_causa_conductor_gu_bcn).
+Per al curs 2026-2027, selecciona el CSV de **2025**. El CSV no forma part del
+repositori: l'aplicació demana seleccionar-lo des del navegador.
+
+### `part4/` — Cerca i selecció d'opcions
+
+Conté dues pàgines independents per practicar interaccions senzilles:
+
+- `index.html`: filtra una llista de zones de Barcelona a mesura que s'escriu
+  al cercador; la cerca no diferencia accents ni majúscules.
+- `transport.html`: permet seleccionar una opció de transport de la UAB i
+  anuncia la selecció a la pàgina.
+
+Els fitxers CSS i JavaScript corresponents són `index.css`,
+`comportamiento.js`, `transport.css` i `transport.js`.
+
+## Estructura del repositori
 
 ```text
-UAB-PAI-Accidents/
+.
 ├── README.md
-├── index.html
-├── css/
-│   ├── style.css
-│   └── estudiants.css
-├── js/
-│   ├── script.js
-│   └── estudiants.js
-└── dades/
-    └── README.md
+├── part1/
+│   ├── forms-events.css
+│   ├── forms-events.html
+│   └── forms-events.js
+├── part2/
+│   ├── index.html
+│   ├── css/
+│   ├── dades/
+│   ├── js/
+│   └── solucio-professorat/
+└── part4/
+    ├── comportamiento.js
+    ├── index.css
+    ├── index.html
+    ├── transport.css
+    ├── transport.html
+    └── transport.js
 ```
 
-- `index.html`: estructura semàntica, càrrega del CSV, menú i àrea de resultats.
-- `css/style.css`: estils base del projecte preparats pel professorat.
-- `js/script.js`: lectura, validació i transformació del CSV.
-- `css/estudiants.css`: espai per als estils que desenvolupi l'alumnat.
-- `js/estudiants.js`: funcions i connexions dels exercicis que ha de completar
-  l'alumnat.
+## Execució
 
-## Executar l'aplicació
+No cal instal·lar dependències ni compilar el projecte. Obre al navegador el
+fitxer HTML de la pràctica que vulguis executar:
 
-No hi ha backend, compilació ni dependències externes. Pots obrir `index.html`
-directament amb un navegador modern. Per evitar restriccions locals del
-navegador també pots servir la carpeta amb un servidor estàtic, per exemple amb
-l'opció **Live Server** de VS Code.
+- `part1/forms-events.html`
+- `part2/index.html`
+- `part2/solucio-professorat/index.html` (versió amb solucions)
+- `part4/index.html`
+- `part4/transport.html`
 
-1. Obre l'aplicació.
-2. Selecciona el CSV oficial de 2025.
-3. Comprova que es mostra l'any i l'estat de càrrega.
-4. Programa i prova cadascun dels quatre exercicis.
-
-El lloc és compatible amb una publicació estàtica a GitHub Pages.
-
-## Fitxers que ha de modificar l'alumnat
-
-Treballa principalment a:
-
-- `js/estudiants.js`
-- `css/estudiants.css`
-
-Consulta primer el contracte de dades creat a `obj`:
-
-```javascript
-{
-  diaSet: "",
-  mes: 0,
-  nomMes: "",
-  diaMes: 0,
-  hora: 0,
-  descAcc: "",
-  districte: "",
-  nDist: 0,
-  barri: ""
-}
-```
-
-L'enllaç entre cada element del menú i la seva funció també s'ha d'afegir com a
-part de l'aprenentatge amb JavaScript.
-
-## Tasques pendents
-
-1. **Nombre total d'accidents**: calcular el total de registres carregats i
-   mostrar-lo de manera comprensible.
-2. **Dia de la setmana amb més accidents**: comptabilitzar els registres per dia
-   de la setmana i presentar el màxim.
-3. **Accidents per districte**: calcular els totals i crear una llista HTML
-   dinàmica.
-4. **Accidents d'un districte seleccionat**: fer servir el formulari de
-   `creaFormulari()` i escoltar el canvi del selector.
-
-Aquest repositori no conté les solucions d'aquestes tasques.
-
-## Crear una còpia a GitHub
-
-Per treballar individualment:
-
-1. Al repositori publicat pel professorat, selecciona **Use this template** o
-   fes un **Fork**, segons les indicacions de l'aula.
-2. Crea un repositori nou al teu compte.
-3. Clona el repositori amb Git o obre'l directament a GitHub Codespaces.
-4. Fes canvis curts i freqüents, i registra'ls amb commits descriptius.
-5. Puja la feina amb `git push`.
-
-La publicació del professorat es pot marcar com a **Template repository** des
-de **Settings → General**.
-
-## Recomanacions de prova
-
-- Prova primer els exercicis amb una mostra petita del CSV i després amb el
-  fitxer complet.
-- Comprova els resultats amb una operació manual independent.
-- Prova el cas en què encara no hi ha dades carregades.
-- Introdueix un CSV amb capçaleres inexistents per verificar el missatge d'error.
-- Revisa el teclat, els missatges de la pàgina i el zoom del navegador.
-- Obre la consola de desenvolupament i corregeix tots els errors abans de
-  publicar.
-
-## Traçabilitat dels fitxers inicials
-
-La versió anterior del projecte es conserva a l'historial Git abans dels canvis
-del curs 2026-2027.
+Si el navegador limita l'accés a fitxers locals, serveix el repositori amb un
+servidor estàtic, per exemple l'extensió **Live Server** de VS Code. Per
+treballar en els exercicis de la part 2, consulta primer
+[`part2/dades/README.md`](part2/dades/README.md).
