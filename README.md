@@ -45,15 +45,26 @@ repositori: l'aplicació demana seleccionar-lo des del navegador.
 
 ### `part4/` — Cerca i selecció d'opcions
 
-Conté dues pàgines independents per practicar interaccions senzilles:
+Conté pàgines independents per practicar interaccions senzilles i conèixer
+algunes causes de contaminació:
 
 - `index.html`: filtra una llista de zones de Barcelona a mesura que s'escriu
   al cercador; la cerca no diferencia accents ni majúscules.
 - `transport.html`: permet seleccionar una opció de transport de la UAB i
   anuncia la selecció a la pàgina.
+- `contaminaciobarcelona.html`: presenta algunes causes i efectes de la
+  contaminació i permet consultar consells per reduir-la.
+- `contaminaciotransit.html`: subpàgina sobre les causes, els efectes i les
+  possibles solucions de la contaminació produïda pel trànsit.
+- `contaminacioactivitat.html`: subpàgina sobre la contaminació associada a
+  les obres, la distribució de mercaderies i la maquinària urbana.
+- `contaminacioenergia.html`: subpàgina sobre la relació entre el consum
+  energètic, la calefacció i la qualitat de l'aire.
 
-Els fitxers CSS i JavaScript corresponents són `index.css`,
-`comportamiento.js`, `transport.css` i `transport.js`.
+La pàgina principal utilitza `contaminaciobarcelona.css` i
+`contaminaciobarcelona.js`; les subpàgines reutilitzen els estils.
+Les fotografies locals provenen de [Pexels](https://www.pexels.com/) i s'hi
+inclou l'atribució als fotògrafs; són imatges il·lustratives, no de Barcelona.
 
 ## Estructura del repositori
 
@@ -72,8 +83,19 @@ Els fitxers CSS i JavaScript corresponents són `index.css`,
 │   └── solucio-professorat/
 └── part4/
     ├── comportamiento.js
+    ├── contaminaciobarcelona.css
+    ├── contaminaciobarcelona.html
+    ├── contaminaciobarcelona.js
+    ├── contaminacioactivitat.html
+    ├── contaminacioenergia.html
+    ├── contaminaciotransit.html
     ├── index.css
     ├── index.html
+    ├── imatges/
+    │   ├── pexels-activitat-urbana.jpg
+    │   ├── pexels-energia-calefaccio.jpg
+    │   ├── pexels-fum-i-transit.jpg
+    │   └── pexels-transit-boira.jpg
     ├── transport.css
     ├── transport.html
     └── transport.js
@@ -89,6 +111,10 @@ fitxer HTML de la pràctica que vulguis executar:
 - `part2/solucio-professorat/index.html` (versió amb solucions)
 - `part4/index.html`
 - `part4/transport.html`
+- `part4/contaminaciobarcelona.html`
+- `part4/contaminaciotransit.html`
+- `part4/contaminacioactivitat.html`
+- `part4/contaminacioenergia.html`
 
 Si el navegador limita l'accés a fitxers locals, serveix el repositori amb un
 servidor estàtic, per exemple l'extensió **Live Server** de VS Code. Per

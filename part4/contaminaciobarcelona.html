@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Informació senzilla sobre les causes i els efectes de la contaminació a Barcelona.">
+    <title>Contaminació a Barcelona</title>
+    <link rel="stylesheet" href="contaminaciobarcelona.css">
+    <script src="contaminaciobarcelona.js" defer></script>
+</head>
+<body>
+    <nav class="menu-superior" aria-label="Navegació principal">
+        <a href="contaminaciobarcelona.html" aria-current="page">Inici</a>
+        <a href="contaminaciotransit.html">Trànsit</a>
+        <a href="contaminacioactivitat.html">Activitat urbana</a>
+        <a href="contaminacioenergia.html">Energia i calefacció</a>
+    </nav>
+
+    <header class="capcalera">
+        <p class="etiqueta">Medi ambient · Ciutat</p>
+        <h1>Contaminació a Barcelona</h1>
+        <p class="introduccio">
+            La qualitat de l'aire és important per a la salut i el benestar de
+            tothom. Conèixer d'on ve la contaminació ens ajuda a reduir-la.
+        </p>
+    </header>
+
+    <figure class="foto-context">
+        <img
+            src="imatges/pexels-fum-i-transit.jpg"
+            alt="Cua de vehicles amb fum industrial al fons, al capvespre."
+            fetchpriority="high"
+        >
+        <figcaption>
+            Imatge il·lustrativa; no representa Barcelona.
+            Foto de <a href="https://www.pexels.com/@vitalyagorbachev/">Vitaly Gorbachev</a>
+            a <a href="https://www.pexels.com/photo/industry-smoke-over-cars-in-traffic-jam-at-sunset-15982692/">Pexels</a>.
+        </figcaption>
+    </figure>
+
+    <main>
+        <section aria-labelledby="causes-titol">
+            <h2 id="causes-titol">D'on ve la contaminació?</h2>
+            <div class="targetes">
+                <article class="targeta">
+                    <span class="icona" aria-hidden="true">🚗</span>
+                    <h3><a href="contaminaciotransit.html">Trànsit</a></h3>
+                    <p>Els vehicles de motor generen emissions i partícules, especialment als carrers amb molt trànsit.</p>
+                </article>
+                <article class="targeta">
+                    <figure class="foto-targeta">
+                        <img
+                            src="imatges/pexels-activitat-urbana.jpg"
+                            alt="Maquinària treballant en obres d'un carrer urbà al capvespre."
+                            loading="lazy"
+                            decoding="async"
+                        >
+                        <figcaption>
+                            Imatge il·lustrativa; no és Barcelona. Foto de
+                            <a href="https://www.pexels.com/@johndetochka/">Viktorya Sergeeva</a>
+                            a <a href="https://www.pexels.com/photo/sun-over-street-and-dust-from-construction-14730555/">Pexels</a>.
+                        </figcaption>
+                    </figure>
+                    <span class="icona" aria-hidden="true">🏗️</span>
+                    <h3><a href="contaminacioactivitat.html">Activitat urbana</a></h3>
+                    <p>Les obres, els transports de mercaderies i altres activitats també poden produir pols i emissions.</p>
+                </article>
+                <article class="targeta">
+                    <figure class="foto-targeta">
+                        <img
+                            src="imatges/pexels-energia-calefaccio.jpg"
+                            alt="Xemeneies d'una central elèctrica emetent fum al capvespre."
+                            loading="lazy"
+                            decoding="async"
+                        >
+                        <figcaption>
+                            Imatge il·lustrativa; no representa Barcelona. Foto de
+                            <a href="https://www.pexels.com/@plato-terentev-3804555/">Plato Terentev</a>
+                            a <a href="https://www.pexels.com/photo/industrial-power-plant-with-smokestacks-at-dusk-38240638/">Pexels</a>.
+                        </figcaption>
+                    </figure>
+                    <span class="icona" aria-hidden="true">🏠</span>
+                    <h3><a href="contaminacioenergia.html">Energia i calefacció</a></h3>
+                    <p>La producció i el consum d'energia poden contribuir a la contaminació de l'aire.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="efectes" aria-labelledby="efectes-titol">
+            <h2 id="efectes-titol">Per què ens hauria d'importar?</h2>
+            <p>
+                Respirar aire contaminat pot afectar la salut, sobretot la
+                respiració, i també perjudicar el medi natural. Reduir les
+                emissions és una responsabilitat compartida.
+            </p>
+        </section>
+
+        <section class="accio" aria-labelledby="accio-titol">
+            <div>
+                <p class="etiqueta">Petits canvis, millor aire</p>
+                <h2 id="accio-titol">Què pots fer?</h2>
+                <p id="consell" aria-live="polite">Prova de fer els trajectes curts a peu o amb bicicleta.</p>
+            </div>
+            <button id="nou-consell" type="button">Mostra un altre consell</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>La informació d'aquesta pàgina és introductòria i no mostra mesuraments en temps real.</p>
+    </footer>
+</body>
+</html>
